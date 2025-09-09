@@ -69,7 +69,12 @@ class MainActivity : ComponentActivity() {
                         ) { backStackEntry ->
                             val categoryName =
                                 backStackEntry.arguments?.getString("categoryName") ?: ""
-                            MapScreen(categoryName = categoryName)
+                            MapScreen(
+                                categoryName = categoryName,
+                                onBackClick = {
+                                    navController.popBackStack("home", false) // altijd terug naar home
+                                }
+                            )
                         }
                     }
                 }
